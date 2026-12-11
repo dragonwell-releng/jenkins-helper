@@ -33,6 +33,7 @@ class IndividualBuildConfig implements Serializable {
     final String BUILD_ARGS
     final String NODE_LABEL
     final String ADDITIONAL_TEST_LABEL
+    final Map    ADDITIONAL_TEST_PARAMS
     final boolean KEEP_TEST_REPORTDIR
     final String ACTIVE_NODE_TIMEOUT
     final boolean CODEBUILD
@@ -49,8 +50,10 @@ class IndividualBuildConfig implements Serializable {
     final String ADDITIONAL_FILE_NAME_TAG
     final String JDK_BOOT_VERSION
     final boolean RELEASE
+    final boolean WEEKLY
     final String PUBLISH_NAME
     final String ADOPT_BUILD_NUMBER
+    final boolean ENABLE_REPRODUCIBLE_COMPARE
     final boolean ENABLE_TESTS
     final boolean ENABLE_TESTDYNAMICPARALLEL
     final boolean ENABLE_INSTALLERS
@@ -105,6 +108,9 @@ class IndividualBuildConfig implements Serializable {
         BUILD_ARGS = map.get("BUILD_ARGS") != null ? map.get("BUILD_ARGS").trim() : null
         NODE_LABEL = map.get("NODE_LABEL") != null ? map.get("NODE_LABEL").trim() : null
         ADDITIONAL_TEST_LABEL = map.get("ADDITIONAL_TEST_LABEL") != null ? map.get("ADDITIONAL_TEST_LABEL").trim() : null
+
+        ADDITIONAL_TEST_PARAMS = map.get("ADDITIONAL_TEST_PARAMS") != null ? map.get("ADDITIONAL_TEST_PARAMS") : null
+
         KEEP_TEST_REPORTDIR = map.get("KEEP_TEST_REPORTDIR")
         ACTIVE_NODE_TIMEOUT = map.get("ACTIVE_NODE_TIMEOUT") != null ? map.get("ACTIVE_NODE_TIMEOUT").trim() : null
         CODEBUILD = map.get("CODEBUILD")
@@ -121,8 +127,10 @@ class IndividualBuildConfig implements Serializable {
         ADDITIONAL_FILE_NAME_TAG = map.get("ADDITIONAL_FILE_NAME_TAG") != null ? map.get("ADDITIONAL_FILE_NAME_TAG").trim() : null
         JDK_BOOT_VERSION = map.get("JDK_BOOT_VERSION") != null ? map.get("JDK_BOOT_VERSION").trim() : null
         RELEASE = map.get("RELEASE")
+        WEEKLY = map.get("WEEKLY")
         PUBLISH_NAME = map.get("PUBLISH_NAME") != null ? map.get("PUBLISH_NAME").trim() : null
         ADOPT_BUILD_NUMBER = map.get("ADOPT_BUILD_NUMBER") != null ? map.get("ADOPT_BUILD_NUMBER").trim() : null
+        ENABLE_REPRODUCIBLE_COMPARE = map.get("ENABLE_REPRODUCIBLE_COMPARE") != null ? map.get("ENABLE_REPRODUCIBLE_COMPARE") : null
         ENABLE_TESTS = map.get("ENABLE_TESTS")
         ENABLE_TESTDYNAMICPARALLEL = map.get("ENABLE_TESTDYNAMICPARALLEL")
         ENABLE_INSTALLERS = map.get("ENABLE_INSTALLERS")
@@ -165,6 +173,7 @@ class IndividualBuildConfig implements Serializable {
                 BUILD_ARGS                : BUILD_ARGS,
                 NODE_LABEL                : NODE_LABEL,
                 ADDITIONAL_TEST_LABEL     : ADDITIONAL_TEST_LABEL,
+                ADDITIONAL_TEST_PARAMS    : ADDITIONAL_TEST_PARAMS,
                 KEEP_TEST_REPORTDIR       : KEEP_TEST_REPORTDIR,
                 ACTIVE_NODE_TIMEOUT       : ACTIVE_NODE_TIMEOUT,
                 CODEBUILD                 : CODEBUILD,
@@ -181,8 +190,10 @@ class IndividualBuildConfig implements Serializable {
                 ADDITIONAL_FILE_NAME_TAG  : ADDITIONAL_FILE_NAME_TAG,
                 JDK_BOOT_VERSION          : JDK_BOOT_VERSION,
                 RELEASE                   : RELEASE,
+                WEEKLY                    : WEEKLY,
                 PUBLISH_NAME              : PUBLISH_NAME,
                 ADOPT_BUILD_NUMBER        : ADOPT_BUILD_NUMBER,
+                ENABLE_REPRODUCIBLE_COMPARE : ENABLE_REPRODUCIBLE_COMPARE,
                 ENABLE_TESTS              : ENABLE_TESTS,
                 ENABLE_TESTDYNAMICPARALLEL: ENABLE_TESTDYNAMICPARALLEL,
                 ENABLE_INSTALLERS         : ENABLE_INSTALLERS,
@@ -205,7 +216,6 @@ class IndividualBuildConfig implements Serializable {
     List<?> toBuildParams() {
         List<?> buildParams = []
 
-        buildParams.add(['$class': 'LabelParameterValue', name: 'NODE_LABEL', label: NODE_LABEL])
         buildParams.add(['$class': 'TextParameterValue', name: 'BUILD_CONFIGURATION', value: toJson()])
 
         return buildParams
